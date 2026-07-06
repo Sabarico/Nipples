@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joule Monroe Jane — Visual Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yellow:#F5D51E;
+    --ink:#141414;
+    --paper:#EFE9DD;
+    --pink:#FF5FA2;
+    --blue:#3E7CE0;
+    --green:#8FD14F;
+    --purple:#7B5AD9;
+    --orange:#FF7A3D;
+    --white:#ffffff;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  body{
+    background:var(--paper);
+    font-family:'Space Grotesk', sans-serif;
+    display:flex;
+    justify-content:center;
+    padding:40px 20px;
+  }
+
+  .display{
+    font-family:'Archivo Black', sans-serif;
+  }
+
+  .poster{
+    position:relative;
+    width:1000px;
+    max-width:100%;
+    background:var(--yellow);
+    border-radius:6px;
+    overflow:hidden;
+    box-shadow:0 30px 60px rgba(0,0,0,0.25);
+    isolation:isolate;
+  }
+
+ 
+  .poster::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:radial-gradient(rgba(0,0,0,0.06) 1px, transparent 1.4px);
+    background-size:7px 7px;
+    pointer-events:none;
+    z-index:5;
+  }
+
+  .grid{
+    position:relative;
+    display:grid;
+    grid-template-columns:220px 1fr 260px;
+    grid-template-rows:auto auto;
+    gap:0;
+  }
+
+  
+  .col-left{
+    background:var(--ink);
+    color:var(--paper);
+    padding:28px 22px;
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    position:relative;
+  }
+
+  .barcode{
+    display:flex;
+    gap:2px;
+    align-items:flex-end;
+    height:26px;
+    margin-bottom:6px;
+  }
+  .barcode span{
+    display:block;
+    width:2px;
+    background:var(--paper);
+  }
+  .barcode span:nth-child(3n){width:3px;}
+  .barcode span:nth-child(5n){height:60%;}
+
+  .tag-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:var(--pink);
+    color:var(--ink);
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:0.04em;
+    padding:6px 10px;
+    border-radius:20px;
+    width:fit-content;
+    transform:rotate(-3deg);
+  }
+
+  .left-heading{
+    font-size:15px;
+    line-height:1.3;
+    letter-spacing:0.02em;
+  }
+  .left-heading em{
+    font-style:normal;
+    color:var(--green);
+  }
+
+  .interest-title{
+    font-size:12px;
+    letter-spacing:0.12em;
+    color:var(--orange);
+    margin-top:auto;
+  }
+  .interest-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:10px;
+  }
+  .interest-tags span{
+    background:var(--purple);
+    color:var(--white);
+    font-size:10px;
+    font-weight:600;
+    padding:6px 9px;
+    border-radius:14px;
+  }
+  .interest-tags span:nth-child(2){background:var(--blue);}
+  .interest-tags span:nth-child(3){background:var(--orange);}
+
+  .since{
+    font-size:10px;
+    letter-spacing:0.1em;
+    color:var(--paper);
+    opacity:0.6;
+  }
+
+ 
+  .col-center{
+    position:relative;
+    padding:30px 26px 26px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .burst{
+    position:absolute;
+    top:14px;
+    left:18px;
+    width:64px;
+    height:64px;
+    z-index:2;
+  }
+
+  .name{
+    font-size:46px;
+    line-height:0.94;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+    margin-left:76px;
+  }
+  .name .thin{
+    display:inline-block;
+    background:var(--ink);
+    color:var(--yellow);
+    padding:2px 10px;
+    font-size:15px;
+    letter-spacing:0.06em;
+    border-radius:3px;
+    transform:rotate(-2deg);
+    margin-top:8px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+  }
+
+  .role-badge{
+    position:absolute;
+    top:20px;
+    right:22px;
+    background:var(--ink);
+    color:var(--yellow);
+    font-size:10px;
+    font-weight:700;
+    text-align:center;
+    padding:10px 12px;
+    border-radius:50%;
+    width:70px;
+    height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    line-height:1.2;
+    transform:rotate(6deg);
+    border:2px solid var(--ink);
+  }
+  .role-badge b{
+    display:block;
+    font-size:16px;
+  }
+
+  .bio{
+    font-size:12.5px;
+    line-height:1.55;
+    color:var(--ink);
+    max-width:380px;
+    opacity:0.85;
+  }
+
+  .socials{
+    display:flex;
+    gap:8px;
+    margin-top:2px;
+  }
+  .socials a{
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    background:var(--ink);
+    color:var(--yellow);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:11px;
+    font-weight:700;
+    text-decoration:none;
+  }
+
+  .quote-strip{
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.02em;
+    color:var(--ink);
+    background:rgba(0,0,0,0.05);
+    border-left:3px solid var(--ink);
+    padding:8px 10px;
+    max-width:380px;
+  }
+
+ 
+  .skills-panel{
+    background:var(--ink);
+    border-radius:10px;
+    padding:26px 24px 24px;
+    color:var(--paper);
+    position:relative;
+    transform:rotate(-0.6deg);
+    margin-top:6px;
+  }
+  .skills-title{
+    font-size:22px;
+    color:var(--white);
+    text-align:center;
+    letter-spacing:0.01em;
+    margin-bottom:18px;
+  }
+  .skill-chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+  }
+  .chip{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:11px;
+    font-weight:700;
+    padding:8px 12px;
+    border-radius:20px;
+    color:var(--ink);
+  }
+  .chip.ai{background:var(--blue); color:var(--white);}
+  .chip.ps{background:var(--pink);}
+  .chip.pr{background:var(--purple); color:var(--white);}
+  .chip.brand{background:var(--orange);}
+  .chip.media{background:var(--green);}
+  .chip.type{background:var(--yellow);}
+  .chip .ico{
+    width:16px;height:16px;border-radius:50%;
+    background:rgba(255,255,255,0.35);
+    display:flex;align-items:center;justify-content:center;
+    font-size:9px;
+  }
+
+  
+  .col-right{
+    background:var(--pink);
+    padding:24px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    position:relative;
+  }
+  .right-eyebrow{
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:0.14em;
+    color:var(--ink);
+  }
+  .right-title{
+    font-size:20px;
+    line-height:1.05;
+    color:var(--ink);
+  }
+  .service-card{
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:8px;
+    padding:14px;
+    font-size:11px;
+    line-height:1.5;
+  }
+  .service-card b{
+    display:block;
+    color:var(--yellow);
+    font-size:12px;
+    margin-bottom:4px;
+  }
+  .badge-row{
+    display:flex;
+    gap:8px;
+  }
+  .badge-row span{
+    background:var(--green);
+    color:var(--ink);
+    font-size:10px;
+    font-weight:700;
+    padding:6px 10px;
+    border-radius:14px;
+  }
+  .badge-row span:nth-child(2){background:var(--blue); color:var(--white);}
+
+  .exp-block{
+    margin-top:auto;
+    font-size:10px;
+    color:var(--ink);
+    opacity:0.75;
+    letter-spacing:0.06em;
+  }
+
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr;}
+    .name{font-size:34px; margin-left:0; margin-top:70px;}
+    .burst{left:12px; top:12px;}
+    .role-badge{position:static; margin-bottom:10px; transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <div class="grid">
+
+   
+    <div class="col-left">
+      <div class="barcode">
+        <span style="height:100%"></span><span style="height:70%"></span><span style="height:100%"></span>
+        <span style="height:50%"></span><span style="height:100%"></span><span style="height:80%"></span>
+        <span style="height:100%"></span><span style="height:60%"></span><span style="height:100%"></span>
+        <span style="height:90%"></span><span style="height:100%"></span><span style="height:55%"></span>
+      </div>
+
+      <span class="tag-pill">★ SKILLS &amp; INTEREST</span>
+
+      <p class="left-heading">
+        Based in <em>the UK</em>, I design clean, playful visual systems — brand identity, campaign design, and product illustration for teams who want work that stands out.
+      <a href="Index.html">Go to the Pages</a>
+      </p>
+
+      <div>
+        <div class="interest-title">INTERESTS</div>
+        <div class="interest-tags">
+          <span>🎮 GAMING</span>
+          <span>📷 PHOTO</span>
+          <span>✈️ TRAVEL</span>
+        </div>
+      </div>
+
+      <div class="since">DESIGNING SINCE 2013</div>
+    </div>
+
+    
+    <div class="col-center">
+      <svg class="burst" viewBox="0 0 100 100">
+        <polygon points="50,0 61,35 98,25 68,50 98,75 61,65 50,100 39,65 2,75 32,50 2,25 39,35"
+          fill="#141414"/>
+      </svg>
+
+      <div class="role-badge">STARTING<b>10+</b>YEARS</div>
+
+      <h1 class="name display">
+        JOULE<br>MONROE<br>JANE.
+        <span class="thin">VISUAL DESIGNER</span>
+      </h1>
+
+      <p class="bio">
+        As a versatile professional, I've expolred my craft across brand identity,
+        editorial layout, and digital campaigns — always looking for the idea
+        that makes a piece of work impossible to ignore.
+      </p>
+
+      <div class="socials">
+        <a href="#">in</a>
+        <a href="#">be</a>
+        <a href="#">ig</a>
+        <a href="#">✦</a>
+      </div>
+
+      <div class="quote-strip">
+        "Good design isn't decoration — it's the fastest way to say something clearly."
+      </div>
+
+      <div class="skills-panel">
+        <div class="skills-title display">EXCEPTIONAL SKILLS</div>
+        <div class="skill-chips">
+          <span class="chip ai"><span class="ico">Ai</span>ILLUSTRATOR</span>
+          <span class="chip ps"><span class="ico">Ps</span>PHOTOSHOP</span>
+          <span class="chip pr"><span class="ico">Pr</span>PREMIERE</span>
+          <span class="chip brand"><span class="ico">✦</span>BRAND</span>
+          <span class="chip media"><span class="ico">▶</span>MEDIA</span>
+          <span class="chip type"><span class="ico">Aa</span>TYPE</span>
+        </div>
+      </div>
+    </div>
+
+   
+    <div class="col-right">
+      <div class="right-eyebrow">CREATIVE MATTER</div>
+      <div class="right-title display">GFX &amp; UI DESIGN</div>
+
+      <div class="service-card">
+        <b>SR. DESIGNER</b>
+        Leading visual direction across web, product and print — turning briefs into distinct, memorable identities.
+      </div>
+
+      <div class="badge-row">
+        <span>UI / UX</span>
+        <span>MOTION</span>
+      </div>
+
+      <div class="exp-block">10+ YEARS OF EXPERIENCE</div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
